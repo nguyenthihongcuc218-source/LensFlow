@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>镜流 LensFlow · AI 短视频自动剪辑工作台</title>
+<meta name="description" content="镜流 LensFlow：按文件夹整理素材，给一段口播台词，自动逐句配画面、配音、加字幕，批量导出竖屏短视频。本地运行。">
+<style>
+:root{--bg:#0a0a10;--panel:#14141d;--line:#262636;--text:#ecebf5;--muted:#9a99ad;--a:#8b7cff;--b:#4fc3ff;--grad:linear-gradient(120deg,#8b7cff,#4fc3ff)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,10,16,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-size:15px}
+.logo span{background:var(--grad);-webkit-background-clip:text;color:transparent}
+.links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
+.btn.p{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(139,124,255,.7)}
+.btn.p:hover{transform:translateY(-2px)}
+.btn.g{border:1px solid var(--line);color:var(--text)}
+.btn.g:hover{border-color:var(--a)}
+header{position:relative;padding:110px 0 70px;text-align:center;overflow:hidden}
+header:before{content:"";position:absolute;inset:-30% 10% auto;height:620px;background:radial-gradient(closest-side,rgba(139,124,255,.22),transparent),radial-gradient(closest-side at 70% 40%,rgba(79,195,255,.14),transparent);pointer-events:none}
+.pill{display:inline-block;padding:6px 16px;border:1px solid #34306a;border-radius:999px;background:rgba(139,124,255,.08);color:#b9b0ff;font-size:13.5px;margin-bottom:26px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.18;font-weight:800;letter-spacing:-.01em}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;color:transparent}
+.lead{max-width:680px;margin:22px auto 34px;color:var(--muted);font-size:18px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-shot{margin:64px auto 0;max-width:1080px;border-radius:16px;border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 120px -40px rgba(139,124,255,.45)}
+.hero-shot img{display:block;width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.stat b{display:block;font-size:30px;background:var(--grad);-webkit-background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:14px}
+section{padding:90px 0}
+.eyebrow{color:var(--a);font-size:13px;letter-spacing:.16em;font-weight:700}
+h2{font-size:clamp(28px,4vw,40px);margin:10px 0 14px;line-height:1.3}
+.sub{color:var(--muted);max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;transition:.2s}
+.card:hover{border-color:#3d3878;transform:translateY(-3px)}
+.card .ic{width:42px;height:42px;border-radius:11px;background:rgba(139,124,255,.12);display:grid;place-items:center;font-size:20px;margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:44px;counter-reset:s}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 16px;counter-increment:s}
+.step:before{content:"0" counter(s);font:700 13px ui-monospace,monospace;color:var(--b)}
+.step h4{font-size:16px;margin:6px 0 4px}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
+.tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:14.5px;background:none}
+.tab.on{background:var(--grad);color:#fff;border-color:transparent}
+.shot{margin-top:22px;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.shot img{display:block;width:100%}
+.caption{color:var(--muted);font-size:14.5px;margin-top:12px}
+.demo{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;margin-top:40px}
+.phone{border-radius:28px;border:8px solid #1d1d29;overflow:hidden;box-shadow:0 30px 90px -30px rgba(79,195,255,.4);background:#000}
+.phone video{display:block;width:100%}
+.demo ul{list-style:none;display:grid;gap:14px}
+.demo li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--muted);font-size:15px}
+.demo li b{color:var(--text)}
+pre{background:#0f0f17;border:1px solid var(--line);border-radius:14px;padding:22px;overflow:auto;font:14px/1.7 ui-monospace,Consolas,monospace;color:#cfd0ff;margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.tech{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tech span{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);background:var(--panel)}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.links{display:none}.grid,.stats{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(2,1fr)}.demo,.two{grid-template-columns:1fr}.phone{max-width:300px;margin:0 auto}}
+@media(max-width:560px){.grid,.stats{grid-template-columns:1fr}section{padding:64px 0}header{padding:72px 0 40px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i>▶</i>镜流<span>LensFlow</span></a>
+  <div class="links"><a href="#features">功能</a><a href="#flow">工作流程</a><a href="#screens">界面</a><a href="#demo">成片演示</a><a href="#start">快速开始</a></div>
+  <a class="btn p" href="https://github.com/nguyenthihongcuc218-source/LensFlow">GitHub</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="pill">本地运行 · 自有素材 · 台词 · 配音 · 字幕 · 导出</div>
+  <h1>让素材自己<em>流成片</em><br>AI 短视频自动剪辑工作台</h1>
+  <p class="lead">按文件夹整理好素材，给一段口播台词。镜流逐句理解台词、挑选最合适的镜头，自动配音、烧录字幕，导出可直接投放的竖屏短视频。</p>
+  <div class="cta"><a class="btn p" href="#demo">看成片演示</a><a class="btn g" href="https://github.com/nguyenthihongcuc218-source/LensFlow">查看源码 →</a></div>
+  <div class="hero-shot"><img src="assets/story.jpg" alt="镜流工作台界面"></div>
+  <div class="stats">
+    <div class="stat"><b>14/14</b><span>演示中镜头全部匹配</span></div>
+    <div class="stat"><b>≈45 秒</b><span>一条 30 秒成片的全流程耗时</span></div>
+    <div class="stat"><b>1080×1920</b><span>竖屏成片，带配音与字幕</span></div>
+    <div class="stat"><b>0 上传</b><span>素材只读，全部留在本机</span></div>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <div class="eyebrow">FEATURES</div>
+  <h2>文件夹就是素材的语言</h2>
+  <p class="sub">不用给每个镜头打标签。把素材按画面内容分进文件夹，镜流就知道哪句台词该配哪类画面。</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🗂</div><h3>素材秒级入库</h3><p>只读扫描本地或共享盘目录，文件夹名自动成为标签，记录时长、分辨率等基础参数。</p></div>
+    <div class="card"><div class="ic">✍️</div><h3>AI 写台词与拆句</h3><p>可一键生成口播文案，也可直接粘贴。台词按句拆分，并转换为每句需要的画面意图。</p></div>
+    <div class="card"><div class="ic">🎯</div><h3>规则粗筛 + 大模型精排</h3><p>按分类、质量、时长、去重规则筛出候选，再交给 DeepSeek 等文本模型精排，每句给出 3 个候选和理由。</p></div>
+    <div class="card"><div class="ic">🧠</div><h3>越用越懂你</h3><p>人工改选会写入本地反馈库，下一次匹配自动参考你的偏好。</p></div>
+    <div class="card"><div class="ic">🎙</div><h3>配音、字幕、BGM</h3><p>Edge TTS 免费配音，自动烧录字幕、混入背景音乐，FFmpeg 一键导出成片。</p></div>
+    <div class="card"><div class="ic">⚡</div><h3>自动化批量出片</h3><p>网页、命令行或监听文件夹三种入口，多条台词、多版本无人值守出片，失败可重试、重启不丢任务。</p></div>
+  </div>
+</div></section>
+
+<section id="flow" style="background:linear-gradient(180deg,transparent,#0e0e17,transparent)"><div class="wrap">
+  <div class="eyebrow">WORKFLOW</div>
+  <h2>从素材到成片，一条流水线</h2>
+  <p class="sub">半自动模式下每一步都可以人工把关；全自动模式下直接出片，有问题时停下等你确认。</p>
+  <div class="flow">
+    <div class="step"><h4>扫描素材</h4><p>只读读取目录，文件夹即标签</p></div>
+    <div class="step"><h4>台词</h4><p>AI 生成或粘贴，自动拆句</p></div>
+    <div class="step"><h4>分镜匹配</h4><p>粗筛 Top 30，模型精排</p></div>
+    <div class="step"><h4>质检</h4><p>匹配率、重复、时长检查</p></div>
+    <div class="step"><h4>渲染</h4><p>配音、字幕、BGM、导出</p></div>
+    <div class="step"><h4>报告</h4><p>每条成片附完整记录</p></div>
+  </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <div class="eyebrow">INTERFACE</div>
+  <h2>统一的深色创作界面</h2>
+  <p class="sub">工作台、自动化工作流和首页共用一套设计，字号更大、层次更清楚。</p>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-i="app" data-c="01 素材：选择目录，扫描整理素材">素材</button>
+    <button class="tab" data-i="create" data-c="02 创作：粘贴或生成台词，单条或批量匹配">创作</button>
+    <button class="tab" data-i="story" data-c="03 分镜：逐句确认候选画面，可单独重配、增减画面">分镜</button>
+    <button class="tab" data-i="export" data-c="04 导出：选择音色、字幕、BGM，成片检查后导出">导出</button>
+    <button class="tab" data-i="wf" data-c="自动化工作流：填目录和台词，一键批量出片">自动化</button>
+    <button class="tab" data-i="land" data-c="产品首页">首页</button>
+  </div>
+  <div class="shot"><img id="shotImg" src="assets/app.jpg" alt="界面截图"></div>
+  <p class="caption" id="shotCap">01 素材：选择目录，扫描整理素材</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <div class="eyebrow">DEMO</div>
+  <h2>一段台词，45 秒出片</h2>
+  <p class="sub">下面这条视频由镜流全自动生成。演示素材是带编号的占位镜头，换成真实拍摄素材即可得到实际成片。</p>
+  <div class="demo">
+    <div class="phone"><video src="assets/demo.mp4" poster="assets/poster.jpg" controls playsinline preload="metadata"></video></div>
+    <ul>
+      <li><b>输入：</b>5 大类、54 个分类镜头 + 7 句口播台词（清牙器种草，30 秒）</li>
+      <li><b>分镜：</b>拆成 14 个镜头，按「痛点 → 引出产品 → 使用 → 卖点 → 配件 → 下单」结构匹配</li>
+      <li><b>匹配：</b>14/14 全部命中，同一条片内镜头不重复</li>
+      <li><b>输出：</b>1080×1920 竖屏，27 秒，AI 女声配音 + 烧录字幕 + SRT</li>
+      <li><b>耗时：</b>从提交到导出约 45 秒</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <div class="eyebrow">QUICK START</div>
+  <h2>快速开始</h2>
+  <div class="two">
+    <div>
+      <p class="sub">Windows + Python 3.10 以上，需要安装 FFmpeg。</p>
+<pre>git clone https://github.com/nguyenthihongcuc218-source/LensFlow.git
+cd LensFlow
+pip install -r requirements.txt
+
+# 复制模型配置模板，填入你自己的 API Key
+copy configs\model_providers.example.json ^
+     configs\model_provider.local.json
+
+# 双击启动，浏览器会自动打开工作台
+start.bat</pre>
+    </div>
+    <div>
+      <p class="sub">素材按「大类 / 小类 / 视频」放好即可：</p>
+<pre>素材/
+├─ 痛点展示/
+│  ├─ 牙刷使用/   clip1.mp4 …
+│  └─ 牙签使用/
+├─ 产品展示/
+│  ├─ 安装清洁头/
+│  └─ 一整套展示/
+├─ 人物镜头/
+└─ 超声波效果/</pre>
+    </div>
+  </div>
+  <div class="tech"><span>FastAPI</span><span>原生 JS 前端</span><span>DeepSeek / OpenAI 兼容</span><span>Whisper / FunASR</span><span>Edge TTS</span><span>FFmpeg</span><span>SQLite</span></div>
+</div></section>
+
+<footer><div class="wrap"><span>镜流 LensFlow · 让素材自己流成片</span><a href="https://github.com/nguyenthihongcuc218-source/LensFlow">github.com/nguyenthihongcuc218-source/LensFlow</a></div></footer>
+
+<script>
+document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.getElementById('shotImg').src='assets/'+t.dataset.i+'.jpg';document.getElementById('shotCap').textContent=t.dataset.c;});
+</script>
+</body>
+</html>
