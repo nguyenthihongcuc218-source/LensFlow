@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>镜流 LensFlow — AI 短视频自动剪辑工作台</title>
+    <meta name="description" content="镜流 LensFlow：上传自有视频素材，一键完成字幕识别、画面理解、解说脚本、旁白配音与成片导出。" />
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/landing.css?v=100" />
+  </head>
+  <body>
+    <div class="bg-mesh" aria-hidden="true"></div>
+    <canvas id="dots" aria-hidden="true"></canvas>
+
+    <header id="navbar">
+      <div class="nav-inner">
+        <a href="#hero" class="brand" aria-label="镜流 LensFlow 首页">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="34" height="34" fill="none"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset=".55" stop-color="#5b8cff"/><stop offset="1" stop-color="#3cc8ff"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg1)"/><path d="M12.5 9v14l11-7-11-7Z" fill="#fff"/><path d="M5.5 13c1.8-1.5 3.6-1.5 5.4 0M5.5 19c1.8-1.5 3.6-1.5 5.4 0" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-text">镜流<span class="brand-ai">LensFlow</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#features">功能亮点</a>
+          <a href="#workflow">工作流程</a>
+          <a href="#scenarios">使用场景</a>
+          <a href="#faq">帮助文档</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/app" class="btn btn-primary btn-sm">开始创作</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero">
+        <div class="container hero-inner">
+          <span class="pill-badge">
+            <span class="pulse-dot"></span>
+            本地运行 · 自有素材 · 脚本 · 配音 · 导出
+          </span>
+          <h1 class="hero-title">
+            让素材自己<span class="text-gradient">流成片</span><br/>AI 短视频自动剪辑工作台
+          </h1>
+          <p class="hero-sub">
+            上传自有或已授权的视频素材，一次完成字幕识别、画面理解、解说脚本、<br class="hide-mobile"/>
+            旁白配音和成片导出，让创作者与团队更快交付可发布的视频内容。
+          </p>
+          <div class="hero-cta">
+            <a href="/app" class="btn btn-cta">立即开始创作</a>
+            <a href="#features" class="btn btn-link">了解功能 →</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item"><strong>零门槛</strong><span>上传素材即可开始</span></div>
+            <div class="meta-divider"></div>
+            <div class="meta-item"><strong>全链路</strong><span>脚本到成片一站式</span></div>
+            <div class="meta-divider"></div>
+            <div class="meta-item"><strong>本地部署</strong><span>素材与数据安全可控</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">核心能力</span>
+            <h2>把视频生产的重复劳动，交给 AI</h2>
+            <p>从素材入库到成片导出，六大能力覆盖视频解说生产的每一个关键环节。</p>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card reveal">
+              <div class="feature-icon icon-emerald">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M7 11h10M7 7h6"/></svg>
+              </div>
+              <h3>字幕识别</h3>
+              <p>自动识别语音并生成精准时间轴字幕，支持字幕样式自定义和烧录导出。</p>
+            </div>
+            <div class="feature-card reveal">
+              <div class="feature-icon icon-sky">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <h3>画面理解</h3>
+              <p>AI 视觉模型分析画面内容与场景，生成结构化标签用于智能分镜匹配。</p>
+            </div>
+            <div class="feature-card reveal">
+              <div class="feature-icon icon-violet">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5l-1 4z"/><path d="M8 9h8M8 12h5"/></svg>
+              </div>
+              <h3>解说脚本</h3>
+              <p>根据产品特性与目标平台，自动生成符合口播节奏的解说文案，支持草稿编辑。</p>
+            </div>
+            <div class="feature-card reveal">
+              <div class="feature-icon icon-amber">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10a7 7 0 0 1-14 0M12 19v3"/></svg>
+              </div>
+              <h3>旁白配音</h3>
+              <p>多种自然音色可选，支持语速音量调节，旁白与背景音乐智能混音。</p>
+            </div>
+            <div class="feature-card reveal">
+              <div class="feature-icon icon-rose">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6-4v8l6-4z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+              </div>
+              <h3>智能剪辑</h3>
+              <p>基于分镜脚本自动匹配最佳画面，支持带货 / 测评 / 引流等多种结构模板。</p>
+            </div>
+            <div class="feature-card reveal">
+              <div class="feature-icon icon-blue">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+              </div>
+              <h3>一键导出</h3>
+              <p>竖屏 / 横屏 / 方形多比例输出，字幕烧录，直接产出可发布的成片文件。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">工作流程</span>
+            <h2>四步从素材到成片</h2>
+            <p>极简流程，无需专业剪辑技能即可产出高质量视频解说内容。</p>
+          </div>
+          <div class="workflow-track">
+            <div class="workflow-step reveal">
+              <div class="step-num">01</div>
+              <h3>上传素材</h3>
+              <p>指定本地素材目录，系统自动扫描入库并生成标签。</p>
+            </div>
+            <div class="workflow-line" aria-hidden="true"></div>
+            <div class="workflow-step reveal">
+              <div class="step-num">02</div>
+              <h3>生成脚本</h3>
+              <p>选择结构模板，AI 自动生成分镜与解说台词草稿。</p>
+            </div>
+            <div class="workflow-line" aria-hidden="true"></div>
+            <div class="workflow-step reveal">
+              <div class="step-num">03</div>
+              <h3>AI 配音</h3>
+              <p>选择音色与语速，自动合成旁白并匹配画面素材。</p>
+            </div>
+            <div class="workflow-line" aria-hidden="true"></div>
+            <div class="workflow-step reveal">
+              <div class="step-num">04</div>
+              <h3>导出成片</h3>
+              <p>设置分辨率与帧率，一键渲染导出到本地输出目录。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scenarios">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">使用场景</span>
+            <h2>为多种内容形态而生</h2>
+            <p>无论你做影视解说、电商带货还是知识科普，都能找到合适的工作流。</p>
+          </div>
+          <div class="scenario-grid">
+            <article class="scenario-card reveal">
+              <div class="scenario-visual visual-film">
+                <svg viewBox="0 0 80 80" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="16" width="64" height="48" rx="4"/><path d="M8 28h64M8 52h64M20 16v48M60 16v48"/><path d="m34 36 14 8-14 8z" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <h3>影视解说</h3>
+              <p>批量处理影视剧片段，快速生成剧情解说视频，更新效率提升数倍。</p>
+              <ul>
+                <li>长素材智能分段</li>
+                <li>剧情节点自动识别</li>
+                <li>多风格解说模板</li>
+              </ul>
+            </article>
+            <article class="scenario-card featured reveal">
+              <span class="scenario-badge">热门</span>
+              <div class="scenario-visual visual-shop">
+                <svg viewBox="0 0 80 80" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16 24h48l-4 32H20z"/><path d="M28 24V16a12 12 0 0 1 24 0v8"/><circle cx="34" cy="42" r="2"/><circle cx="46" cy="42" r="2"/></svg>
+              </div>
+              <h3>电商带货</h3>
+              <p>痛点钩子 → 产品演示 → 效果证明 → CTA，标准带货结构一键生成。</p>
+              <ul>
+                <li>多种结构模板（种草 / 测评 / 引流）</li>
+                <li>素材标签自动分类</li>
+                <li>批量产出多条视频</li>
+              </ul>
+            </article>
+            <article class="scenario-card reveal">
+              <div class="scenario-visual visual-knowledge">
+                <svg viewBox="0 0 80 80" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16 20a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v40l-8-4-8 4-8-4-8 4-8-4-8 4z"/><path d="M28 28h24M28 36h24M28 44h16"/></svg>
+              </div>
+              <h3>知识科普</h3>
+              <p>把复杂知识点变成口语化解说，自动匹配素材画面生成教学视频。</p>
+              <ul>
+                <li>脚本口语化润色</li>
+                <li>关键词画面匹配</li>
+                <li>字幕样式定制</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="container faq-container">
+          <div class="section-head">
+            <span class="eyebrow">常见问题</span>
+            <h2>你可能想知道的</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item reveal" open>
+              <summary>
+                <span>镜流 LensFlow 是云端服务还是本地部署？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>镜流 LensFlow 完全本地部署，素材与项目数据保存在你自己的设备上，隐私安全可控。基础规则模式完全离线可用；接入 AI 大模型时只需配置模型接口即可。</p>
+              </div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>
+                <span>支持哪些视频比例和分辨率？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>支持竖屏 9:16、横屏 16:9、方形 1:1 三种主流比例，分辨率覆盖 720p、1080p、2K 乃至 4K，帧率可在 15–60fps 之间自由选择。</p>
+              </div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>
+                <span>可以不接 AI 模型直接使用吗？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>可以。内置基于规则的分镜生成模式，支持带货种草、测评讲解、直播引流等结构模板，无需任何外部 API 即可完成从脚本到成片的完整流程。</p>
+              </div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>
+                <span>配音支持哪些声音和语言？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>内置普通话男女声、自然口播女声等多种音色，可调节语速与音量。通过配置 TTS 接口还可扩展方言、英语、日语等更多语种与音色。</p>
+              </div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>
+                <span>素材需要什么格式？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>支持 MP4、MOV、AVI、MKV 等主流视频格式。系统会自动读取视频元数据（时长 / 分辨率 / 帧率）并生成标签，用于后续的分镜画面匹配。</p>
+              </div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>
+                <span>如何配置 AI 模型接口？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>进入工作台后，在「模型接口」模块填入兼容 OpenAI 协议的接口地址、模型名称与密钥即可。支持所有兼容通用对话接口的模型服务商。</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="cta-bottom">
+        <div class="container cta-inner reveal">
+          <h2>立即开始你的 AI 视频创作</h2>
+          <p>打开工作台，指定素材目录，即可体验从素材到成片的一站式 AI 视频工作流。</p>
+          <a href="/app" class="btn btn-cta">立即开始创作</a>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="34" height="34" fill="none"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset=".55" stop-color="#5b8cff"/><stop offset="1" stop-color="#3cc8ff"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg1)"/><path d="M12.5 9v14l11-7-11-7Z" fill="#fff"/><path d="M5.5 13c1.8-1.5 3.6-1.5 5.4 0M5.5 19c1.8-1.5 3.6-1.5 5.4 0" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="brand-text">镜流<span class="brand-ai">LensFlow</span></span>
+          </div>
+          <p class="footer-tagline">智能视频解说与自动剪辑工作台<br/>本地部署 · 素材自有 · 安全可控</p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h4>产品</h4>
+            <a href="#features">功能亮点</a>
+            <a href="#workflow">工作流程</a>
+            <a href="#scenarios">使用场景</a>
+            <a href="/app">进入工作台</a>
+          </div>
+          <div>
+            <h4>资源</h4>
+            <a href="#faq">常见问题</a>
+            <a href="#">使用文档</a>
+            <a href="#">配置说明</a>
+            <a href="#">更新日志</a>
+          </div>
+          <div>
+            <h4>关于</h4>
+            <a href="#">项目介绍</a>
+            <a href="#">开源地址</a>
+            <a href="#">问题反馈</a>
+            <a href="#">联系方式</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <span>© 2026 镜流 LensFlow · 智能视频自动剪辑系统</span>
+          <span>Local-first · Open Source</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/static/landing.js"></script>
+  </body>
+</html>

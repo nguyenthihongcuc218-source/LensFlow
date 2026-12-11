@@ -1,0 +1,12 @@
+{
+  "douyin_1080p": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "douyin_2k": {
+    "width": 1440,
+    "height": 2560,
+    "fps": 60
+  }
+}

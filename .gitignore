@@ -1,0 +1,18 @@
+# 密钥与本机配置
+configs/*.local.json
+.env
+# 运行数据
+data/
+work/
+outputs/
+inbox/
+terminals/
+# 本机工具配置
+.claude/
+.workbuddy/memory/
+# 备份与缓存
+*_bak.*
+__pycache__/
+*.pyc
+.venv/
+tools/

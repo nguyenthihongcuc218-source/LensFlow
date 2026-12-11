@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自动化工作流 · 镜流 LensFlow</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/styles.css?v=100" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="#fff"/><path d="M3 9c1.6-1.4 3.2-1.4 4.8 0M3 15c1.6-1.4 3.2-1.4 4.8 0" stroke="#fff" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <div><strong>镜流 LensFlow</strong><small>AI VIDEO STUDIO</small></div>
+      </a>
+      <div class="nav-section">制作流程</div>
+      <nav class="workflow-nav" aria-label="制作流程">
+        <a class="nav-step" href="/app"><span>01</span><div><b>素材</b><small>选择本次目录</small></div></a>
+        <a class="nav-step" href="/app"><span>02</span><div><b>创作</b><small>台词与意图</small></div></a>
+        <a class="nav-step" href="/app"><span>03</span><div><b>分镜</b><small>候选与精修</small></div></a>
+        <a class="nav-step" href="/app"><span>04</span><div><b>导出</b><small>声音与成片</small></div></a>
+      </nav>
+      <div class="nav-section">自动化</div>
+      <nav class="workflow-nav" aria-label="自动化">
+        <a class="nav-step feature active" href="/workflow"><span>⚡</span><div><b>自动化工作流</b><small>一键批量出片</small></div></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="plain-button" href="/app"><span>⌘</span><b>引擎设置在工作台</b></a>
+        <div class="health"><i id="healthDot"></i><span id="healthText">正在连接</span></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <div class="topbar">
+        <div>
+          <h1>自动化工作流</h1>
+          <p>填好素材和台词，剩下的扫描、匹配、质检、配音、渲染交给流水线</p>
+        </div>
+        <div class="project-chip">无人值守 · 任务重启不丢</div>
+      </div>
+
+      <div class="page">
+        <div class="hero-card compact">
+          <div>
+            <span class="eyebrow">AUTOPILOT</span>
+            <h2>一段台词进，一条成片出。</h2>
+            <p>质检有问题会停下等你确认，改好分镜点继续即可，不会重跑匹配。也可以把台词文件丢进监听文件夹，夜里批量跑。</p>
+          </div>
+          <div class="wf-steps"><span>扫描素材</span><span>分镜匹配</span><span>导出质检</span><span>配音字幕</span><span>渲染成片</span></div>
+        </div>
+
+        <div class="wf-layout">
+          <section class="card wf-form">
+            <span class="eyebrow">NEW JOB</span>
+            <h2>一键出片</h2>
+            <p>多条台词用单独一行 <code>---</code> 分隔，每条会生成独立成片</p>
+            <label><span>任务名</span><input id="name" value="自动化任务"></label>
+            <label><span>素材目录 *</span><input id="material_root" placeholder="例如 Z:\素材（裁剪后）"></label>
+            <label><span>台词</span><textarea id="scripts" placeholder="第一条台词…&#10;---&#10;第二条台词…"></textarea></label>
+            <label><span>或：参考成片路径（自动转写成台词）</span><input id="reference_video" placeholder="D:\参考\爆款.mp4"></label>
+            <div class="wf-row">
+              <label><span>每条出几个版本</span><input id="variants_per_script" type="number" min="1" max="10" value="1"></label>
+              <label><span>目标时长（秒）</span><input id="duration_seconds" type="number" min="10" max="120" value="40"></label>
+            </div>
+            <div class="wf-row">
+              <label><span>结构模板</span><input id="structure_template" value="带货种草"></label>
+              <label><span>质检策略</span>
+                <select id="preflight">
+                  <option value="review">有问题停下等我确认</option>
+                  <option value="warn">只记录，继续出片</option>
+                  <option value="block">有问题直接失败</option>
+                  <option value="skip">不质检</option>
+                </select></label>
+            </div>
+            <label><span>BGM 库目录（可选，自动选歌）</span><input id="bgm_root" placeholder="留空则不加背景音乐"></label>
+            <label><span>输出目录（可选）</span><input id="output_dir" placeholder="留空输出到 outputs\workflow\日期_任务号"></label>
+            <button class="button primary wide export-button" id="runBtn">开始自动出片</button>
+          </section>
+
+          <section>
+            <div class="card">
+              <div class="card-head"><div><span class="eyebrow">INBOX</span><h3>监听文件夹</h3><p>把台词 .txt、任务 .json 或装着多条台词的文件夹丢进去，自动排队出片，结束后归档到 _done / _failed</p></div></div>
+              <div class="wf-watch-row"><input id="inbox" placeholder="留空 = 项目根目录下的 inbox"><button class="button secondary" id="watchBtn">开始监听</button></div>
+              <div class="wf-status" id="watchStatus"><i></i><span id="watchText">未监听</span></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><div><span class="eyebrow">QUEUE</span><h3>任务</h3><p>每 3 秒自动刷新</p></div><span class="project-chip" id="jobCount" style="font-size:13px"></span></div>
+              <div class="wf-jobs" id="jobs"><div class="empty">加载中…</div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+<script>
+const $ = id => document.getElementById(id);
+const api = async (url, opts = {}) => {
+  const res = await fetch(url, {headers: {"Content-Type": "application/json"}, ...opts});
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || data));
+  return data;
+};
+function toast(msg, type = "") { const el = $("toast"); el.textContent = msg; el.className = `toast ${type}`.trim(); el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3200); }
+async function health() { try { const h = await api("/api/health"); $("healthDot").classList.add("ok"); $("healthText").textContent = `服务正常 · ${location.port || 80}`; } catch (e) { $("healthText").textContent = "服务未连接"; } }
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const STATUS = {queued:"排队中",running:"运行中",needs_review:"等待确认",done:"完成",failed:"失败",cancelled:"已取消",interrupted:"已中断"};
+
+async function loadDefaults() {
+  try {
+    const d = await api("/api/workflow/defaults");
+    for (const k of ["material_root","structure_template","duration_seconds","variants_per_script","preflight","bgm_root","output_dir"]) {
+      if (d[k] !== undefined && d[k] !== "" && $(k)) $(k).value = d[k];
+    }
+    if (localStorage.wf_root) $("material_root").value = localStorage.wf_root;
+  } catch (e) {}
+}
+
+$("runBtn").onclick = async () => {
+  const scripts = $("scripts").value.split(/^\s*---\s*$/m).map(s => s.trim()).filter(Boolean)
+    .map((t, i) => ({title: `${$("name").value || "台词"} ${i + 1}`, script_text: t}));
+  const body = {
+    name: $("name").value, material_root: $("material_root").value.trim(), scripts,
+    reference_video: $("reference_video").value.trim(),
+    variants_per_script: +$("variants_per_script").value, duration_seconds: +$("duration_seconds").value,
+    structure_template: $("structure_template").value, preflight: $("preflight").value,
+    bgm_root: $("bgm_root").value.trim(), output_dir: $("output_dir").value.trim(),
+  };
+  if (!body.material_root) return toast("请填写素材目录", "error");
+  if (!scripts.length && !body.reference_video) return toast("请填写台词或参考成片", "error");
+  localStorage.wf_root = body.material_root;
+  try { await api("/api/workflow/run", {method: "POST", body: JSON.stringify(body)}); loadJobs(); toast("任务已提交，开始自动出片"); }
+  catch (e) { toast("提交失败：" + e.message, "error"); }
+};
+
+async function act(id, action) {
+  try { await api(`/api/workflow/jobs/${id}/${action}`, {method: "POST"}); loadJobs(); }
+  catch (e) { toast(e.message, "error"); }
+}
+
+const openDetails = new Set();
+async function toggleLogs(id, el) {
+  if (el.open) { openDetails.add(id); const j = await api(`/api/workflow/jobs/${id}`);
+    el.querySelector("pre").textContent = (j.logs || []).map(l => `${l.created_at.slice(11)} ${l.level.padEnd(7)} ${l.stage.padEnd(9)} ${l.message}`).join("\n");
+  } else openDetails.delete(id);
+}
+
+async function loadJobs() {
+  const {jobs} = await api("/api/workflow/jobs?limit=30");
+  $("jobCount").textContent = jobs.length ? `${jobs.length} 个` : "";
+  if (!jobs.length) { $("jobs").innerHTML = '<div class="empty">还没有任务，左侧填好素材目录和台词就能开始</div>'; return; }
+  $("jobs").innerHTML = jobs.map(j => {
+    const sbs = (j.result && j.result.storyboards) || [];
+    const outs = sbs.filter(s => s.output_path).map(s => `<div class="wf-out"><span>🎬</span><span>${esc(s.output_path)}</span></div>`).join("");
+    const btns = [];
+    if (j.status === "needs_review") btns.push(`<button class="button primary small" onclick="act('${j.id}','approve')">已检查，继续渲染</button><a class="button secondary small" href="/app">去工作台调整分镜</a>`);
+    if (["failed","interrupted","cancelled"].includes(j.status)) btns.push(`<button class="button secondary small" onclick="act('${j.id}','retry')">重试</button>`);
+    if (["queued","running","needs_review"].includes(j.status)) btns.push(`<button class="button ghost small" onclick="act('${j.id}','cancel')">取消</button>`);
+    return `<div class="wf-job">
+      <div class="wf-job-head"><div><b>${esc(j.name)}</b><div class="wf-job-meta">${j.id} · ${esc((j.created_at || "").replace("T", " ").slice(0, 16))}</div></div><span class="wf-badge ${j.status}">${STATUS[j.status] || j.status}</span></div>
+      <div class="wf-bar"><i style="width:${j.progress}%"></i></div>
+      <div class="wf-msg">${esc(j.message)}</div>
+      ${sbs.length ? `<div class="wf-sub">分镜匹配：${sbs.map(s => `#${s.storyboard_id}（${s.matched}/${s.segments}）`).join("、")}</div>` : ""}
+      ${outs}
+      ${btns.length ? `<div class="wf-actions">${btns.join("")}</div>` : ""}
+      <details ${openDetails.has(j.id) ? "open" : ""} ontoggle="toggleLogs('${j.id}', this)"><summary>查看运行日志</summary><pre></pre></details>
+    </div>`;
+  }).join("");
+}
+
+async function loadWatch() {
+  const s = await api("/api/workflow/watch");
+  $("watchText").textContent = s.running ? `监听中：${s.inbox}（已提交 ${s.submitted} 个，最近扫描 ${s.last_scan || "-"}）${s.last_error ? " ⚠ " + s.last_error : ""}` : "未监听";
+  $("watchStatus").classList.toggle("on", !!s.running);
+  $("watchBtn").textContent = s.running ? "停止监听" : "开始监听";
+  $("watchBtn").className = s.running ? "button ghost" : "button secondary";
+  $("watchBtn").dataset.running = s.running ? "1" : "";
+}
+$("watchBtn").onclick = async () => {
+  try {
+    if ($("watchBtn").dataset.running) await api("/api/workflow/watch/stop", {method: "POST"});
+    else await api("/api/workflow/watch/start", {method: "POST", body: JSON.stringify({inbox: $("inbox").value.trim()})});
+    loadWatch();
+  } catch (e) { toast(e.message, "error"); }
+};
+
+loadDefaults(); loadJobs(); loadWatch(); health();
+setInterval(() => { loadJobs().catch(() => {}); loadWatch().catch(() => {}); }, 3000);
+</script>
+</body>
+</html>

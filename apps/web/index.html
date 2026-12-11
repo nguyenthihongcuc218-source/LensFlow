@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>镜流 LensFlow · AI 视频创作工作台</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/styles.css?v=100" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="#fff"/><path d="M3 9c1.6-1.4 3.2-1.4 4.8 0M3 15c1.6-1.4 3.2-1.4 4.8 0" stroke="#fff" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <div><strong>镜流 LensFlow</strong><small>AI VIDEO STUDIO</small></div>
+      </a>
+      <div class="nav-section">制作流程</div>
+
+      <nav class="workflow-nav" aria-label="制作流程">
+        <button class="nav-step active" data-page="materials"><span>01</span><div><b>素材</b><small>选择本次目录</small></div></button>
+        <button class="nav-step" data-page="create"><span>02</span><div><b>创作</b><small>台词与意图</small></div></button>
+        <button class="nav-step" data-page="storyboard"><span>03</span><div><b>分镜</b><small>候选与精修</small></div></button>
+        <button class="nav-step" data-page="export"><span>04</span><div><b>导出</b><small>声音与成片</small></div></button>
+      </nav>
+
+      <div class="nav-section">自动化</div>
+      <nav class="workflow-nav" aria-label="自动化">
+        <a class="nav-step feature" href="/workflow"><span>⚡</span><div><b>自动化工作流</b><small>一键批量出片</small></div></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="plain-button" id="settingsBtn"><span>⌘</span><b>引擎设置</b></button>
+        <div class="health"><i id="healthDot"></i><span id="healthText">正在连接</span></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <div class="topbar">
+        <div>
+          <h1 id="pageTitle">素材准备</h1>
+          <p id="pageDesc">选择一个目录，按人工文件夹结构组织素材</p>
+        </div>
+        <div class="project-chip" id="projectChip">尚未创建视频</div>
+      </div>
+
+      <section class="page active" data-page="materials">
+        <div class="hero-card compact material-hero">
+          <div>
+            <span class="eyebrow">01 / SOURCE</span>
+            <h2>让文件夹成为素材的语言。</h2>
+            <p>读取人工分类，不再等待视觉打标或向量建库。共享盘始终只读。</p>
+          </div>
+          <div class="pipeline">
+            <div id="stageScan"><b>1</b><span>读取目录</span></div><i>→</i>
+            <div id="stageActionIndex"><b>2</b><span>动作索引</span></div><i>→</i>
+            <div><b>3</b><span>文件夹分类</span></div><i>→</i>
+            <div><b>4</b><span>进入创作</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">素材来源</div>
+          <label class="field-label" for="materialRoot">本次使用的素材文件夹</label>
+          <div class="path-row">
+            <input id="materialRoot" placeholder="选择本次视频使用的素材文件夹" readonly />
+            <button class="button secondary" id="browseMaterialBtn">选择文件夹</button>
+          </div>
+          <div class="action-row">
+            <button class="button primary" id="analyzeBtn">扫描并整理素材</button>
+            <button class="button ghost" id="scanBtn">重新扫描</button>
+            <button class="button secondary" id="actionIndexBtn" type="button">建立动作索引</button>
+            <button class="button ghost" id="actionIndexFailuresBtn" type="button">查看失败项</button>
+          </div>
+          <div class="progress-box" id="progressBox" hidden>
+            <div class="progress-head"><span id="progressText">准备中</span><b id="progressPercent">0%</b></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+          </div>
+          <div class="progress-box" id="actionIndexProgress" hidden>
+            <div class="progress-head"><span id="actionIndexText">准备建立动作索引</span><b id="actionIndexPercent">0%</b></div>
+            <div class="progress-track"><div id="actionIndexBar"></div></div>
+            <small id="actionIndexMeta" class="inline-note"></small>
+          </div>
+          <div class="preflight-report" id="actionIndexFailures" hidden></div>
+        </div>
+
+        <div class="metrics four-up">
+          <div><span>当前素材</span><b id="materialCount">0</b><small>条可用视频</small></div>
+          <div><span>文件夹分类</span><b id="folderCount">0</b><small>组人工语义</small></div>
+          <div><span>素材总时长</span><b id="materialDuration">0m</b><small>本次扫描范围</small></div>
+          <div><span>动作索引</span><b id="actionIndexCount">0</b><small>条已分析</small></div>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-head"><div><span class="eyebrow">LIBRARY</span><h3>素材浏览</h3><p>按文件夹语义组织，历史描述仅作为辅助信息</p></div><button class="button ghost small" id="refreshMaterialsBtn">刷新</button></div>
+          <div class="material-grid" id="materialGrid"><div class="empty">选择素材文件夹后开始扫描</div></div>
+        </div>
+
+        <div class="page-actions"><span></span><button class="button primary" data-go="create">下一步：创作与匹配</button></div>
+      </section>
+
+      <section class="page" data-page="create" hidden>
+        <input type="hidden" id="productName" value="洁牙器" />
+        <input type="hidden" id="duration" value="40" />
+        <input type="hidden" id="structure" value="带货种草" />
+        <input type="hidden" id="platform" value="抖音" />
+        <input type="hidden" id="instruction" value="" />
+        <input type="hidden" id="referenceVideo" value="" />
+        <div class="create-layout">
+          <div class="card script-card">
+            <span class="eyebrow">台词</span>
+            <div class="card-head"><div><h2>口播文案</h2><p>可以自动生成，也可以直接粘贴修改</p></div><button class="button ghost small" id="draftBtn">AI 写台词</button></div>
+            <textarea id="scriptText" class="script-editor" placeholder="在这里输入或生成口播台词……"></textarea>
+            <label class="create-option director-toggle"><input type="checkbox" id="enableDirectorAnalysis" /><span><b>整段编导分析</b><small>先通读整段台词，再分句并指定 M1-M6 与素材目录（需已配置文本 LLM）</small></span></label>
+            <div class="inline-note">每句台词会自动转换成主体、动作、场景、景别和排除项。</div>
+            <button class="button secondary wide" id="generateMatchBtn">根据台词生成分镜并匹配</button>
+          </div>
+          <div class="card batch-card">
+            <span class="eyebrow">批量</span>
+            <div class="card-head"><div><h2>批量处理</h2><p>同一文案生成多个随机版本，或一次处理多条文案</p></div></div>
+            <div class="batch-mode-row">
+              <label class="batch-mode"><input type="radio" name="batchMode" value="variants" checked /><span>单文案多版本</span></label>
+              <label class="batch-mode"><input type="radio" name="batchMode" value="scripts" /><span>多文案批量</span></label>
+            </div>
+            <div class="batch-panel" id="batchVariantsPanel">
+              <label class="stack-field"><span>随机版本数</span><input id="variantCount" type="number" min="2" max="10" value="3" /></label>
+              <div class="inline-note">使用上方口播文案，在同等时长贴合的候选素材中随机组合，生成多个不同成片方案。</div>
+            </div>
+            <div class="batch-panel" id="batchScriptsPanel" hidden>
+              <div class="batch-scripts-head">
+                <span>文案列表</span>
+                <button class="button ghost small" id="addBatchScriptBtn" type="button">添加文案</button>
+              </div>
+              <div class="batch-scripts-list" id="batchScriptsList"></div>
+              <div class="inline-note">每条文案单独一个输入框，会分别生成分镜并完成素材匹配。</div>
+            </div>
+            <button class="button primary wide" id="batchMatchBtn">开始批量匹配</button>
+            <div class="batch-results" id="batchResults" hidden>
+              <div class="batch-results-head"><b>批量结果</b><span id="batchResultsMeta"></span></div>
+              <div class="batch-results-list" id="batchResultsList"></div>
+            </div>
+          </div>
+        </div>
+        <div class="progress-box" id="createProgress" hidden><div class="progress-head"><span id="createProgressText">正在创作</span><b>AI</b></div><div class="progress-track"><div class="indeterminate"></div></div></div>
+        <div class="page-actions"><button class="button ghost" data-go="materials">返回素材</button><button class="button primary" data-go="storyboard">查看分镜</button></div>
+      </section>
+
+      <section class="page" data-page="storyboard" hidden>
+        <div class="card storyboard-toolbar">
+          <div><span class="eyebrow">人工确认</span><h2>逐句确认画面</h2><p id="storyboardMeta">生成分镜后，每句会给出最合适的候选画面和理由。</p></div>
+          <div class="action-row"><button class="button secondary" id="rematchBtn">重新匹配</button><button class="button primary" id="saveStoryboardBtn">保存修改</button></div>
+        </div>
+        <div class="card batch-review-bar" id="batchReviewBar" hidden>
+          <div class="batch-review-copy"><span class="eyebrow">多文案逐条审核</span><b id="batchReviewTitle">文案 1</b><small id="batchReviewProgress">第 1/1 条</small></div>
+          <div class="batch-review-actions"><button class="button ghost" id="batchReviewPrevBtn" type="button">上一条</button><button class="button primary" id="batchReviewNextBtn" type="button">保存并审核下一条</button></div>
+        </div>
+        <div class="progress-box" id="storyboardProgress" hidden>
+          <div class="progress-head"><span id="storyboardProgressText">正在重新匹配</span><b>AI</b></div>
+          <div class="progress-track"><div class="indeterminate"></div></div>
+        </div>
+        <div class="storyboard-list" id="storyboardList"><div class="empty large">还没有分镜，请先完成“创作匹配”</div></div>
+        <div class="card edit-command">
+          <div><h3>一句话精修</h3><p>例如：“把第3个镜头换成档位按钮特写”</p></div>
+          <div class="command-row"><input id="editInstruction" placeholder="输入修改指令" /><button class="button secondary" id="editBtn">执行修改</button></div>
+        </div>
+        <div class="page-actions"><button class="button ghost" data-go="create">返回创作</button><button class="button primary" id="storyboardExportBtn" type="button">下一步：导出视频</button></div>
+      </section>
+
+      <section class="page" data-page="export" hidden>
+        <div class="two-column export-layout">
+          <div class="card">
+            <span class="eyebrow">输出设置</span><h2>生成成片</h2>
+            <div class="form-grid">
+              <label><span>文件名/批量前缀</span><input id="outputName" value="成片" /></label>
+              <label><span>分辨率</span><select id="resolution"><option value="1080x1920">1080 × 1920</option><option value="1440x2560">1440 × 2560</option></select></label>
+              <label><span>帧率</span><select id="fps"><option value="30">30 fps</option><option value="60">60 fps</option></select></label>
+              <label><span>配音音色</span><select id="voiceName"><option>普通话女声</option><option>普通话男声</option><option>自然口播女声</option></select></label>
+            </div>
+            <label class="stack-field"><span>输出文件夹</span><div class="path-row"><input id="outputDir" value="D:\AI_Video_Exports" placeholder="请选择本机输出文件夹" readonly /><button class="button secondary" id="browseOutputDirBtn" type="button">选择文件夹</button></div></label>
+            <div class="switch-row"><label><input type="checkbox" id="voiceEnabled" checked /> AI 配音</label><label><input type="checkbox" id="subtitleEnabled" checked /> 烧录字幕</label><label><input type="checkbox" id="keepSourceAudio" /> 保留素材背景音</label></div>
+            <div class="form-grid compact-grid">
+              <label><span>语速</span><input type="number" id="voiceSpeed" value="100" min="70" max="160" /></label>
+              <label><span>字幕字号</span><input type="number" id="subtitleSize" value="58" min="24" max="100" /></label>
+              <label><span>人声音量</span><input type="number" id="voiceVolume" value="90" min="0" max="100" /></label>
+              <label><span>素材背景音量</span><input type="number" id="sourceVolume" value="40" min="0" max="100" disabled /></label>
+              <label><span>BGM 音量</span><input type="number" id="musicVolume" value="0" min="0" max="100" /></label>
+            </div>
+            <label class="stack-field"><span>BGM（可选）</span><div class="path-row"><input id="bgmPath" placeholder="不选择则不添加背景音乐" readonly /><button class="button secondary" id="browseBgmBtn">选择音乐</button></div></label>
+            <div class="export-action-row">
+              <button class="button secondary wide" id="preflightBtn" type="button">成片检查</button>
+              <button class="button primary wide export-button" id="renderBtn">开始导出视频</button>
+              <button class="button secondary wide" id="exportSrtBtn" type="button">导出 SRT 字幕</button>
+            </div>
+            <div class="preflight-report" id="preflightReport" hidden></div>
+          </div>
+          <div class="card result-card">
+            <span class="eyebrow">导出结果</span><h2 id="renderResultTitle">等待导出</h2>
+            <div class="render-placeholder" id="renderResult"><span>▶</span><p>确认分镜后点击“开始导出视频”</p></div>
+          </div>
+        </div>
+        <div class="page-actions"><button class="button ghost" data-go="storyboard">返回分镜</button><span></span></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal wide-modal">
+      <div class="modal-head"><div><span class="eyebrow">ENGINE ROOM</span><h2>引擎设置</h2><p>生产链只保留文本理解、语音识别和配音</p></div><button class="icon-button" data-close="settingsModal">×</button></div>
+      <div class="model-list">
+        <div class="engine-card featured"><div class="engine-index">01</div><div class="engine-copy"><b>文本 LLM</b><small>台词、意图分类、规则兜底与最终精排</small></div><div class="engine-fields"><input id="textBaseUrl" placeholder="接口地址" /><input id="textModel" placeholder="模型名，如 deepseek-v4-pro" /><div class="api-key-test-row"><input id="textApiKey" type="password" autocomplete="new-password" data-form-type="other" placeholder="API Key" /><button class="button ghost small" id="textTestBtn" type="button">测试连接</button></div><div class="connection-test-result" id="textTestResult" hidden></div></div></div>
+        <div class="engine-card"><div class="engine-index">02</div><div class="engine-copy"><b>语音识别</b><small>从参考成片提取台词与时间戳</small></div><div class="engine-fields two"><select id="asrEngine"><option value="whisper">Whisper</option><option value="funasr">FunASR</option><option value="openai">云端兼容接口</option></select><input id="asrModel" placeholder="模型名" /></div></div>
+        <div class="engine-card"><div class="engine-index">03</div><div class="engine-copy"><b>配音</b><small>生成口播音轨</small></div><div class="engine-fields two"><select id="ttsEngine"><option value="edge">Edge TTS</option><option value="openai">OpenAI 兼容</option></select><input id="ttsModel" placeholder="模型名（可选）" /></div></div>
+      </div>
+      <div class="modal-actions"><button class="button ghost" data-close="settingsModal">取消</button><button class="button primary" id="saveSettingsBtn">保存设置</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pickerModal" hidden>
+    <div class="modal picker-modal">
+      <div class="modal-head"><div><h2 id="pickerTitle">选择文件夹</h2><p id="pickerPath">此电脑</p></div><button class="icon-button" data-close="pickerModal">×</button></div>
+      <div class="picker-jump"><button class="button ghost small" id="pickerUpBtn">上一级</button><input id="pickerJump" placeholder="可粘贴共享盘路径后按回车" /></div>
+      <div class="picker-list" id="pickerList"></div>
+      <div class="modal-actions"><button class="button ghost" data-close="pickerModal">取消</button><button class="button primary" id="pickerChooseBtn">选择当前文件夹</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/static/app.js?v=87"></script>
+</body>
+</html>

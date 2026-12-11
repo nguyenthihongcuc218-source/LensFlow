@@ -1,0 +1,23 @@
+{
+  "text": {
+    "provider": "openai_compatible",
+    "base_url": "https://api.example.com/v1",
+    "api_key": "sk-...",
+    "model": "deepseek-v4-pro",
+    "temperature": 0.4
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "",
+    "base_url": "",
+    "api_key": "",
+    "model": ""
+  },
+  "asr": {
+    "engine": "whisper",
+    "model": "large-v3-turbo",
+    "language": "zh",
+    "base_url": "",
+    "api_key": ""
+  }
+}

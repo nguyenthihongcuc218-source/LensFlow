@@ -1,0 +1,1671 @@
+﻿{
+    "schema":  "dialogue_to_asset_folder_rules",
+    "version":  "2026-06-30.optimized-from-reference-videos-v3",
+    "product":  "扬子家用清牙器",
+    "core_change":  "素材文件夹已经人工分类，匹配时优先做台词意图到素材文件夹的路由；本版吸收 reference_videos 中31条参考片，补强护龈降震、轻巧握持、套装价格钩子、刷牙痛点和牙缝残渣硬路由规则。",
+    "normalization":  {
+                          "remove_spaces":  true,
+                          "convert_traditional_to_simplified":  true,
+                          "synonyms":  {
+                                           "档位":  [
+                                                      "挡位",
+                                                      "档",
+                                                      "挡",
+                                                      "力度",
+                                                      "模式"
+                                                  ],
+                                           "清牙器":  [
+                                                       "洁牙器",
+                                                       "剔牙器",
+                                                       "家庭版清牙器",
+                                                       "家用清牙器"
+                                                   ],
+                                           "探照灯":  [
+                                                       "照明灯",
+                                                       "灯光",
+                                                       "自带灯",
+                                                       "看得见"
+                                                   ],
+                                           "口气":  [
+                                                      "口臭",
+                                                      "嘴巴难闻",
+                                                      "味道",
+                                                      "异味"
+                                                  ],
+                                           "牙垢":  [
+                                                      "牙渍",
+                                                      "脏东西",
+                                                      "污垢",
+                                                      "残渣",
+                                                      "牙缝脏",
+                                                      "食物残渣",
+                                                      "食物碎屑",
+                                                      "刷不到"
+                                                  ],
+                                           "刷牙痛点":  [
+                                                      "刷牙",
+                                                      "每天刷牙",
+                                                      "一天刷牙",
+                                                      "刷好几次",
+                                                      "刷几次牙",
+                                                      "刷得不用心",
+                                                      "刷得不认真",
+                                                      "刷得不够",
+                                                      "普通牙刷",
+                                                      "牙齿清洁",
+                                                      "口腔清洁"
+                                                  ],
+                                           "直播间":  [
+                                                       "直播",
+                                                       "直播间入手",
+                                                       "现在拍",
+                                                       "福利",
+                                                       "69"
+                                                   ],
+                                           "护龈":  [
+                                                      "牙龈",
+                                                      "降震",
+                                                      "自动降震",
+                                                      "感应缓冲",
+                                                      "软硬识别",
+                                                      "智能软硬识别",
+                                                      "敏感牙龈",
+                                                      "不伤牙龈"
+                                                  ],
+                                           "轻巧握持":  [
+                                                        "像笔一样",
+                                                        "握起来",
+                                                        "顺手",
+                                                        "不笨重",
+                                                        "机身小",
+                                                        "小小的",
+                                                        "小巧",
+                                                        "轻巧",
+                                                        "拿着方便"
+                                                    ],
+                                           "套装价值":  [
+                                                        "六件套",
+                                                        "一整套",
+                                                        "全套",
+                                                        "一盒",
+                                                        "带走一套",
+                                                        "配了",
+                                                        "赠送",
+                                                        "送",
+                                                        "小镜子",
+                                                        "照明灯",
+                                                        "两个清洁头"
+                                                    ]
+                                       },
+                          "ocr_noise_drop_terms":  [
+                                                       "广告画面为测试环境展示",
+                                                       "产品质量请以实际收到为准",
+                                                       "出镜人员为品牌研发人员",
+                                                       "非医疗器械",
+                                                       "非美白器械",
+                                                       "不可替代专业牙科诊疗",
+                                                       "内容由AI生成",
+                                                       "扬子品牌",
+                                                       "版权所有"
+                                                   ]
+                      },
+    "scoring":  {
+                    "intent_folder_match":  0.46,
+                    "keyword_match":  0.22,
+                    "phase_sequence_match":  0.14,
+                    "asset_freshness_and_no_repeat":  0.1,
+                    "duration_and_format_fit":  0.08,
+                    "hard_penalties":  {
+                                           "wrong_phase_far_jump":  -0.25,
+                                           "same_folder_used_three_times_nearby":  -0.2,
+                                           "price_or_live_room_before_product_value":  -0.35,
+                                           "factory_or_packaging_on_pain_line":  -0.25,
+                                           "abstract_ai_scene_on_specific_function_line":  -0.2,
+                                           "missing_safety_proof_after_gum_claim":  "-0.22",
+                                           "price_hook_not_followed_by_value":  "-0.24",
+                                           "grip_claim_without_handheld_product":  "-0.16"
+                                       }
+                },
+    "sequence_profile":  [
+                             {
+                                 "phase":  "hook_old_new_or_problem",
+                                 "position":  [
+                                                  0.0,
+                                                  0.18
+                                              ],
+                                 "purpose":  "开头快速建立旧款、升级、痛点、产品出现；参考片允许用短促销钩子开场，但必须马上回到产品价值。",
+                                 "preferred_intents":  [
+                                                           "old_model_reference",
+                                                           "new_upgrade",
+                                                           "bad_breath_pain",
+                                                           "brush_cannot_clean",
+                                                           "product_anchor",
+                                                           "promo_price_hook"
+                                                       ]
+                             },
+                             {
+                                 "phase":  "pain_and_usage_context",
+                                 "position":  [
+                                                  0.12,
+                                                  0.42
+                                              ],
+                                 "purpose":  "真人刷牙、吐水、嫌弃口气、牙缝脏等生活化痛点。",
+                                 "preferred_intents":  [
+                                                           "brush_cannot_clean",
+                                                           "bad_breath_pain",
+                                                           "tooth_gap_dirt",
+                                                           "real_person_use"
+                                                       ]
+                             },
+                             {
+                                 "phase":  "proof_and_function",
+                                 "position":  [
+                                                  0.28,
+                                                  0.68
+                                              ],
+                                 "purpose":  "用水花、气泡、粉笔、超声波、探照灯、档位等证明功能。",
+                                 "preferred_intents":  [
+                                                           "ultrasonic_proof",
+                                                           "bubble_or_water_proof",
+                                                           "gear_adjustment",
+                                                           "search_light",
+                                                           "tip_and_head",
+                                                           "gum_protection_sensing"
+                                                       ]
+                             },
+                             {
+                                 "phase":  "bundle_and_family",
+                                 "position":  [
+                                                  0.55,
+                                                  0.86
+                                              ],
+                                 "purpose":  "展示一整套、配件、小镜子、不同人群和全家可用。",
+                                 "preferred_intents":  [
+                                                           "accessory_bundle",
+                                                           "family_users",
+                                                           "portable_scene",
+                                                           "package_display",
+                                                           "grip_lightweight"
+                                                       ]
+                             },
+                             {
+                                 "phase":  "price_cta",
+                                 "position":  [
+                                                  0.78,
+                                                  1.0
+                                              ],
+                                 "purpose":  "直播间、福利、69、到手一整套、马上入手。",
+                                 "preferred_intents":  [
+                                                           "live_room_price",
+                                                           "full_set_value",
+                                                           "final_product_anchor"
+                                                       ]
+                             }
+                         ],
+    "global_constraints":  {
+                               "prefer_folder_over_frame_embedding":  true,
+                               "line_can_have_multiple_intents":  true,
+                               "max_same_folder_in_30s":  2,
+                               "must_show_product_every_seconds":  8,
+                               "proof_clip_should_follow_claim_within_lines":  2,
+                               "price_cta_only_after_value_established":  true,
+                               "use_real_person_after_abstract_claim":  true,
+                               "avoid_long_run_of_ai_scenes":  true,
+                               "promo_price_hook_allowed_in_first_seconds":  8,
+                               "promo_price_hook_must_return_to_value_within_lines":  2,
+                               "gum_sensing_claim_should_show_soft_hard_or_real_use":  true,
+                               "grip_claim_should_show_handheld_product":  true
+                           },
+    "folder_groups":  {
+                          "product_anchor":  [
+                                                 "单独电动洁牙器展示",
+                                                 "单独清牙器动态展示",
+                                                 "单独清牙器静态展示",
+                                                 "人物+单独产品展示",
+                                                 "人物使用+展示产品",
+                                                 "直播间展示产品"
+                                             ],
+                          "old_new_upgrade":  [
+                                                  "外形对比",
+                                                  "开机对比",
+                                                  "单独电动洁牙器展示",
+                                                  "单独清牙器动态展示",
+                                                  "人物+单独产品展示"
+                                              ],
+                          "pain":  [
+                                       "普通牙刷使用",
+                                       "牙签使用",
+                                       "牙线使用",
+                                       "以前拍的痛点",
+                                       "脏牙齿展示",
+                                       "抠牙齿难闻展示",
+                                       "剧情版嘴巴难闻",
+                                       "口播（嫌弃口臭",
+                                       "吐气难闻展示"
+                                   ],
+                          "cleaning_result":  [
+                                                  "电动洁牙器使用",
+                                                  "冲牙器使用",
+                                                  "人物使用+干净牙齿效果",
+                                                  "干净牙齿展示",
+                                                  "粉笔效果对比",
+                                                  "气泡效果对比",
+                                                  "水花效果对比",
+                                                  "牙模脏东西清理",
+                                                  "牙面牙缝特写清洁脏物",
+                                                  "吐脏水"
+                                              ],
+                          "proof_effect":  [
+                                               "超声波粉笔效果",
+                                               "超声波气泡效果",
+                                               "超声波水花效果",
+                                               "超声波鹌鹑蛋效果",
+                                               "电动洁牙器气泡效果",
+                                               "粉笔效果对比",
+                                               "气泡效果对比",
+                                               "水花效果对比",
+                                               "水中牙模效果",
+                                               "水中牙模对比"
+                                           ],
+                          "feature_detail":  [
+                                                 "安装清洁头展示",
+                                                 "人物➕安装清洁头",
+                                                 "单独尖头展示",
+                                                 "单独平头展示",
+                                                 "平头尖头一起展示",
+                                                 "清洁头套盒",
+                                                 "口腔镜",
+                                                 "口腔镜➕清洁头",
+                                                 "探照灯",
+                                                 "人物➕探照灯",
+                                                 "探照灯➕小镜子",
+                                                 "调节挡位展示",
+                                                 "人物➕调节档位",
+                                                 "防水洁牙器",
+                                                 "充电展示",
+                                                 "单独充电线",
+                                                 "数据线",
+                                                 "数据线➕小镜子"
+                                             ],
+                          "bundle_package":  [
+                                                 "开箱展示",
+                                                 "单独包装盒动态展示",
+                                                 "单独包装盒静态展示",
+                                                 "一盒子一产品动态展示",
+                                                 "一盒子一产品静态展示",
+                                                 "一整套展示",
+                                                 "人物➕一整套",
+                                                 "人物一整套流程",
+                                                 "人物+1产品1包装盒展示",
+                                                 "人物+单独包装盒展示",
+                                                 "单独小镜子展示",
+                                                 "小板手"
+                                             ],
+                          "family_and_people":  [
+                                                    "人物使用+展示产品",
+                                                    "人物使用+吐水+展示",
+                                                    "人物使用+干净牙齿效果",
+                                                    "人物使用刮牙",
+                                                    "人物+刮出异物",
+                                                    "软硬物真人展示",
+                                                    "口播"
+                                                ],
+                          "trust_and_scene":  [
+                                                  "工厂镜头",
+                                                  "进直播间",
+                                                  "直播间展示产品"
+                                              ],
+                          "safety_gentle":  [
+                                                "软硬物真人展示",
+                                                "软物展示",
+                                                "硬物展示",
+                                                "人物使用+展示产品",
+                                                "人物➕调节档位",
+                                                "调节挡位展示",
+                                                "电动洁牙器使用"
+                                            ],
+                          "grip_portable":  [
+                                                "单独清牙器动态展示",
+                                                "单独电动洁牙器展示",
+                                                "人物+单独产品展示",
+                                                "人物使用+展示产品",
+                                                "一盒子一产品动态展示",
+                                                "产品展示"
+                                            ],
+                          "promo_value_hook":  [
+                                                   "直播间展示产品",
+                                                   "进直播间",
+                                                   "一整套展示",
+                                                   "人物➕一整套",
+                                                   "人物+1产品1包装盒展示",
+                                                   "开箱展示"
+                                               ]
+                      },
+    "intent_rules":  [
+                         {
+                             "intent":  "old_model_reference",
+                             "priority":  95,
+                             "phase_hint":  "hook_old_new_or_problem",
+                             "trigger_keywords":  [
+                                                      "去年",
+                                                      "以前",
+                                                      "老款",
+                                                      "旧款",
+                                                      "家庭版",
+                                                      "之前那款"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "去年的家庭版清牙器",
+                                                                   "以前我真觉得"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "外形对比",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "开机对比",
+                                                           "weight":  0.84
+                                                       },
+                                                       {
+                                                           "folder":  "单独电动洁牙器展示",
+                                                           "weight":  0.78
+                                                       },
+                                                       {
+                                                           "folder":  "单独清牙器动态展示",
+                                                           "weight":  0.74
+                                                       },
+                                                       {
+                                                           "folder":  "人物+单独产品展示",
+                                                           "weight":  0.68
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "一盒子一产品动态展示",
+                                                      "人物+1产品1包装盒展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "工厂镜头",
+                                                   "进直播间",
+                                                   "直播间展示产品"
+                                               ],
+                             "notes":  "参考片常用产品外观或两支产品同框承接旧款，不要一上来就进价格。"
+                         },
+                         {
+                             "intent":  "new_upgrade",
+                             "priority":  94,
+                             "phase_hint":  "hook_old_new_or_problem",
+                             "trigger_keywords":  [
+                                                      "今年",
+                                                      "全新升级",
+                                                      "升级",
+                                                      "新款",
+                                                      "新版本",
+                                                      "做了升级"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "今年还做了全新升级"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "开机对比",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "外形对比",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "调节挡位展示",
+                                                           "weight":  0.72
+                                                       },
+                                                       {
+                                                           "folder":  "探照灯",
+                                                           "weight":  0.68
+                                                       },
+                                                       {
+                                                           "folder":  "单独电动洁牙器展示",
+                                                           "weight":  0.66
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "人物+单独产品展示",
+                                                      "人物使用+展示产品"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "普通牙刷使用",
+                                                   "牙签使用",
+                                                   "牙线使用"
+                                               ],
+                             "notes":  "升级台词应先展示产品质感、开机灯、档位或外观变化，再接具体功能证明。"
+                         },
+                         {
+                             "intent":  "product_anchor",
+                             "priority":  90,
+                             "phase_hint":  "any",
+                             "trigger_keywords":  [
+                                                      "清牙器",
+                                                      "洁牙器",
+                                                      "这款",
+                                                      "这个",
+                                                      "扬子",
+                                                      "家用"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "单独电动洁牙器展示",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "人物+单独产品展示",
+                                                           "weight":  0.9
+                                                       },
+                                                       {
+                                                           "folder":  "人物使用+展示产品",
+                                                           "weight":  0.86
+                                                       },
+                                                       {
+                                                           "folder":  "单独清牙器动态展示",
+                                                           "weight":  0.82
+                                                       },
+                                                       {
+                                                           "folder":  "直播间展示产品",
+                                                           "weight":  0.5
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "一盒子一产品动态展示",
+                                                      "人物+1产品1包装盒展示"
+                                                  ],
+                             "avoid_folders":  [
+
+                                               ],
+                             "notes":  "当台词比较抽象或没有强关键词时，用产品锚点兜底，保证观众知道在卖什么。"
+                         },
+                         {
+                             "intent":  "brush_cannot_clean",
+                             "priority":  88,
+                             "phase_hint":  "pain_and_usage_context",
+                             "trigger_keywords":  [
+                                                      "刷牙刷不干净",
+                                                      "牙刷刷不到",
+                                                      "普通牙刷",
+                                                      "光刷牙",
+                                                      "每天刷牙",
+                                                      "一天刷牙",
+                                                      "一天刷",
+                                                      "刷好几次",
+                                                      "刷几次牙",
+                                                      "牙齿清洁",
+                                                      "口腔清洁",
+                                                      "刷了还是",
+                                                      "刷够时间",
+                                                      "刷得久",
+                                                      "刷得不用心",
+                                                      "刷得不认真",
+                                                      "刷得不够",
+                                                      "照顾不到",
+                                                      "内侧",
+                                                      "边角",
+                                                      "局限",
+                                                      "不是刷得久就能照顾到"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "普通牙刷使用",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "牙面牙缝特写",
+                                                           "weight":  0.86
+                                                       },
+                                                       {
+                                                           "folder":  "脏牙齿展示",
+                                                           "weight":  0.84
+                                                       },
+                                                       {
+                                                           "folder":  "以前拍的痛点",
+                                                           "weight":  0.76
+                                                       },
+                                                       {
+                                                           "folder":  "电动洁牙器使用",
+                                                           "weight":  0.62
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "人物使用+吐水+展示",
+                                                      "人物使用刮牙"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "单独包装盒静态展示",
+                                                   "工厂镜头",
+                                                   "人物+产品展示",
+                                                   "人物+单独产品展示",
+                                                   "单独清牙器动态展示",
+                                                   "直播间展示产品"
+                                               ],
+                             "notes":  "参考片里刷牙痛点通常先给真人刷牙或牙缝近景，再切清牙器解决。"
+                         },
+                         {
+                             "intent":  "bad_breath_pain",
+                             "priority":  88,
+                             "phase_hint":  "pain_and_usage_context",
+                             "trigger_keywords":  [
+                                                      "口臭",
+                                                      "口气",
+                                                      "嘴巴难闻",
+                                                      "异味",
+                                                      "不好闻",
+                                                      "尴尬",
+                                                      "嫌弃"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "剧情版嘴巴难闻",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "口播（嫌弃口臭",
+                                                           "weight":  0.94
+                                                       },
+                                                       {
+                                                           "folder":  "吐气难闻展示",
+                                                           "weight":  0.9
+                                                       },
+                                                       {
+                                                           "folder":  "抠牙齿难闻展示",
+                                                           "weight":  0.84
+                                                       },
+                                                       {
+                                                           "folder":  "吐气好闻展示",
+                                                           "weight":  0.62
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "人物使用+吐水+展示",
+                                                      "干净牙齿展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "工厂镜头",
+                                                   "充电展示",
+                                                   "数据线"
+                                               ],
+                             "notes":  "口气痛点优先用剧情/表情/嫌弃镜头，解决后再给好闻或干净牙齿。"
+                         },
+                         {
+                             "intent":  "tooth_gap_dirt",
+                             "priority":  87,
+                             "phase_hint":  "pain_and_usage_context",
+                             "trigger_keywords":  [
+                                                      "牙缝",
+                                                      "牙垢",
+                                                      "牙渍",
+                                                      "脏东西",
+                                                      "残渣",
+                                                      "食物残渣",
+                                                      "食物碎屑",
+                                                      "碎屑",
+                                                      "刷不到",
+                                                      "污垢",
+                                                      "刮出来",
+                                                      "抠出来",
+                                                      "藏在里面"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "牙面牙缝特写清洁脏物",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "牙面牙缝特写",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "人物+刮出异物",
+                                                           "weight":  0.86
+                                                       },
+                                                       {
+                                                           "folder":  "人物使用刮牙",
+                                                           "weight":  0.8
+                                                       },
+                                                       {
+                                                           "folder":  "牙模脏东西清理",
+                                                           "weight":  0.78
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "粉笔效果对比",
+                                                      "电动洁牙器使用"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "人物+单独包装盒展示",
+                                                   "数据线",
+                                                   "人物+产品展示",
+                                                   "产品展示",
+                                                   "直播间展示产品"
+                                               ],
+                             "notes":  "说到脏东西必须上近景或清理动作，不能只给产品空镜。"
+                         },
+                         {
+                             "intent":  "ultrasonic_proof",
+                             "priority":  86,
+                             "phase_hint":  "proof_and_function",
+                             "trigger_keywords":  [
+                                                      "超声波",
+                                                      "高频",
+                                                      "震动",
+                                                      "震出来",
+                                                      "震碎",
+                                                      "声波",
+                                                      "震"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "超声波粉笔效果",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "超声波气泡效果",
+                                                           "weight":  0.96
+                                                       },
+                                                       {
+                                                           "folder":  "超声波水花效果",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "超声波鹌鹑蛋效果",
+                                                           "weight":  0.84
+                                                       },
+                                                       {
+                                                           "folder":  "电动洁牙器气泡效果",
+                                                           "weight":  0.78
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "气泡效果对比",
+                                                      "水花效果对比"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "普通牙刷使用",
+                                                   "直播间展示产品"
+                                               ],
+                             "notes":  "原理台词用可视化特效镜头作为证据锚点，前后搭配真人使用提升可信度。"
+                         },
+                         {
+                             "intent":  "bubble_or_water_proof",
+                             "priority":  84,
+                             "phase_hint":  "proof_and_function",
+                             "trigger_keywords":  [
+                                                      "气泡",
+                                                      "水花",
+                                                      "冲力",
+                                                      "冲出来",
+                                                      "水流",
+                                                      "喷",
+                                                      "水柱",
+                                                      "清洁力"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "气泡效果对比",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "水花效果对比",
+                                                           "weight":  0.96
+                                                       },
+                                                       {
+                                                           "folder":  "超声波气泡效果",
+                                                           "weight":  0.9
+                                                       },
+                                                       {
+                                                           "folder":  "超声波水花效果",
+                                                           "weight":  0.88
+                                                       },
+                                                       {
+                                                           "folder":  "水中牙模效果",
+                                                           "weight":  0.74
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "冲牙器使用",
+                                                      "电动洁牙器使用"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "单独包装盒静态展示"
+                                               ],
+                             "notes":  "参考片常用水杯/碗/黑底水花镜头证明力度，适合放在功能解释之后。"
+                         },
+                         {
+                             "intent":  "gear_adjustment",
+                             "priority":  82,
+                             "phase_hint":  "proof_and_function",
+                             "trigger_keywords":  [
+                                                      "档位",
+                                                      "挡位",
+                                                      "五个档",
+                                                      "调节",
+                                                      "力度",
+                                                      "强弱",
+                                                      "新手",
+                                                      "老人",
+                                                      "小孩",
+                                                      "不同使用需求",
+                                                      "一共5档",
+                                                      "5档",
+                                                      "五档",
+                                                      "低挡",
+                                                      "低档",
+                                                      "轻柔档",
+                                                      "强劲档",
+                                                      "按习惯",
+                                                      "自由调节"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "一共5个档位可以调节",
+                                                                   "不同使用需求"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "调节挡位展示",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "人物➕调节档位",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "开机对比",
+                                                           "weight":  0.76
+                                                       },
+                                                       {
+                                                           "folder":  "人物使用+展示产品",
+                                                           "weight":  0.68
+                                                       },
+                                                       {
+                                                           "folder":  "人物➕一整套",
+                                                           "weight":  0.52
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "单独电动洁牙器展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "超声波粉笔效果",
+                                                   "工厂镜头"
+                                               ],
+                             "notes":  "档位台词要给面板灯或手按档位，提到人群时可接真人使用。"
+                         },
+                         {
+                             "intent":  "search_light",
+                             "priority":  82,
+                             "phase_hint":  "proof_and_function",
+                             "trigger_keywords":  [
+                                                      "探照灯",
+                                                      "照明灯",
+                                                      "灯",
+                                                      "看清",
+                                                      "看得见",
+                                                      "自带灯",
+                                                      "照亮",
+                                                      "小镜子",
+                                                      "口腔镜",
+                                                      "照明",
+                                                      "边角",
+                                                      "看清牙缝",
+                                                      "看清里面",
+                                                      "别看机身小"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "机身自带探照灯"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "探照灯",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "人物➕探照灯",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "探照灯➕小镜子",
+                                                           "weight":  0.84
+                                                       },
+                                                       {
+                                                           "folder":  "口腔镜➕清洁头",
+                                                           "weight":  0.64
+                                                       },
+                                                       {
+                                                           "folder":  "口腔镜",
+                                                           "weight":  0.78
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "单独电动洁牙器展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "普通牙刷使用",
+                                                   "工厂镜头"
+                                               ],
+                             "notes":  "参考片结尾前经常用探照灯作为功能亮点，画面必须能看到灯亮。"
+                         },
+                         {
+                             "intent":  "tip_and_head",
+                             "priority":  80,
+                             "phase_hint":  "proof_and_function",
+                             "trigger_keywords":  [
+                                                      "清洁头",
+                                                      "工作头",
+                                                      "平头",
+                                                      "尖头",
+                                                      "安装",
+                                                      "换头",
+                                                      "对应位置",
+                                                      "贴合",
+                                                      "刮",
+                                                      "两个清洁头",
+                                                      "辅助清洁牙缝",
+                                                      "尖头辅助",
+                                                      "平头辅助",
+                                                      "边角都能",
+                                                      "清洁牙缝",
+                                                      "安装上去"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "先把清洁头拧好",
+                                                                   "两款工作头适配不同需求",
+                                                                   "对应位置轻轻贴合就行"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "安装清洁头展示",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "人物➕安装清洁头",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "平头尖头一起展示",
+                                                           "weight":  0.88
+                                                       },
+                                                       {
+                                                           "folder":  "单独尖头展示",
+                                                           "weight":  0.84
+                                                       },
+                                                       {
+                                                           "folder":  "单独平头展示",
+                                                           "weight":  0.82
+                                                       },
+                                                       {
+                                                           "folder":  "清洁头套盒",
+                                                           "weight":  0.72
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "人物使用刮牙",
+                                                      "牙面牙缝特写清洁脏物"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "防水洁牙器",
+                                                   "工厂镜头"
+                                               ],
+                             "notes":  "具体说清洁头时优先给手部安装和尖头/平头特写，比真人远景更准确。"
+                         },
+                         {
+                             "intent":  "real_person_use",
+                             "priority":  78,
+                             "phase_hint":  "pain_and_usage_context",
+                             "trigger_keywords":  [
+                                                      "用",
+                                                      "使用",
+                                                      "我自己",
+                                                      "家里",
+                                                      "每天",
+                                                      "刷完",
+                                                      "冲一下",
+                                                      "试试",
+                                                      "上牙",
+                                                      "下牙"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "我自己早就在家里",
+                                                                   "用这清牙器剔牙垢"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "电动洁牙器使用",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "人物使用+展示产品",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "人物使用+吐水+展示",
+                                                           "weight":  0.86
+                                                       },
+                                                       {
+                                                           "folder":  "人物使用刮牙",
+                                                           "weight":  0.82
+                                                       },
+                                                       {
+                                                           "folder":  "冲牙器使用",
+                                                           "weight":  0.62
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "口播",
+                                                      "干净牙齿展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "单独包装盒静态展示",
+                                                   "数据线"
+                                               ],
+                             "notes":  "参考片中真人使用镜头是主骨架，抽象台词或过渡台词优先落这里。"
+                         },
+                         {
+                             "intent":  "clean_result",
+                             "priority":  77,
+                             "phase_hint":  "proof_and_function",
+                             "trigger_keywords":  [
+                                                      "干净",
+                                                      "清爽",
+                                                      "清洁效果",
+                                                      "清出来",
+                                                      "变干净",
+                                                      "牙齿亮",
+                                                      "前后对比"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "人物使用+干净牙齿效果",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "干净牙齿展示",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "粉笔效果对比",
+                                                           "weight":  0.84
+                                                       },
+                                                       {
+                                                           "folder":  "牙模脏东西清理",
+                                                           "weight":  0.76
+                                                       },
+                                                       {
+                                                           "folder":  "吐脏水",
+                                                           "weight":  0.68
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "电动洁牙器使用",
+                                                      "水中牙模对比"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "普通牙刷使用",
+                                                   "口播（嫌弃口臭"
+                                               ],
+                             "notes":  "效果台词要给结果或对比，不要只给功能按钮。"
+                         },
+                         {
+                             "intent":  "waterproof",
+                             "priority":  76,
+                             "phase_hint":  "proof_and_function",
+                             "trigger_keywords":  [
+                                                      "防水",
+                                                      "水洗",
+                                                      "冲洗",
+                                                      "进水",
+                                                      "浴室",
+                                                      "洗手间"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "防水洁牙器",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "单独一杯水展示",
+                                                           "weight":  0.76
+                                                       },
+                                                       {
+                                                           "folder":  "电动洁牙器气泡效果",
+                                                           "weight":  0.66
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "人物使用+吐水+展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "工厂镜头",
+                                                   "单独包装盒静态展示"
+                                               ],
+                             "notes":  "防水必须给水环境或入水/冲洗，不要用普通产品空镜代替。"
+                         },
+                         {
+                             "intent":  "charging_and_power",
+                             "priority":  74,
+                             "phase_hint":  "bundle_and_family",
+                             "trigger_keywords":  [
+                                                      "充电",
+                                                      "续航",
+                                                      "电量",
+                                                      "数据线",
+                                                      "线",
+                                                      "USB"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "充电展示",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "单独充电线",
+                                                           "weight":  0.86
+                                                       },
+                                                       {
+                                                           "folder":  "数据线",
+                                                           "weight":  0.82
+                                                       },
+                                                       {
+                                                           "folder":  "数据线➕小镜子",
+                                                           "weight":  0.68
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "一整套展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "剧情版嘴巴难闻",
+                                                   "普通牙刷使用"
+                                               ],
+                             "notes":  "充电线属于配件价值，不适合放在强痛点句上。"
+                         },
+                         {
+                             "intent":  "accessory_bundle",
+                             "priority":  74,
+                             "phase_hint":  "bundle_and_family",
+                             "trigger_keywords":  [
+                                                      "配件",
+                                                      "一整套",
+                                                      "套装",
+                                                      "小镜子",
+                                                      "口腔镜",
+                                                      "盒子",
+                                                      "包装",
+                                                      "全套",
+                                                      "到手",
+                                                      "六件套",
+                                                      "送的",
+                                                      "赠送",
+                                                      "配了",
+                                                      "两个清洁头",
+                                                      "小镜子和照明灯",
+                                                      "一盒到手",
+                                                      "带走一套",
+                                                      "一整盒"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "配件也很齐全",
+                                                                   "再加上配套小镜子",
+                                                                   "69到手一整套"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "一整套展示",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "人物➕一整套",
+                                                           "weight":  0.94
+                                                       },
+                                                       {
+                                                           "folder":  "开箱展示",
+                                                           "weight":  0.9
+                                                       },
+                                                       {
+                                                           "folder":  "人物一整套流程",
+                                                           "weight":  0.84
+                                                       },
+                                                       {
+                                                           "folder":  "口腔镜",
+                                                           "weight":  0.74
+                                                       },
+                                                       {
+                                                           "folder":  "口腔镜➕清洁头",
+                                                           "weight":  0.72
+                                                       },
+                                                       {
+                                                           "folder":  "单独小镜子展示",
+                                                           "weight":  0.66
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "人物+1产品1包装盒展示",
+                                                      "一盒子一产品动态展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "普通牙刷使用",
+                                                   "剧情版嘴巴难闻"
+                                               ],
+                             "notes":  "套装价值通常放后半段，和价格 CTA 强关联。"
+                         },
+                         {
+                             "intent":  "package_display",
+                             "priority":  70,
+                             "phase_hint":  "bundle_and_family",
+                             "trigger_keywords":  [
+                                                      "包装",
+                                                      "盒子",
+                                                      "打开",
+                                                      "开箱",
+                                                      "拿到",
+                                                      "收到"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "开箱展示",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "单独包装盒动态展示",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "一盒子一产品动态展示",
+                                                           "weight":  0.88
+                                                       },
+                                                       {
+                                                           "folder":  "人物+1产品1包装盒展示",
+                                                           "weight":  0.84
+                                                       },
+                                                       {
+                                                           "folder":  "人物+单独包装盒展示",
+                                                           "weight":  0.78
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "单独包装盒静态展示",
+                                                      "一盒子一产品静态展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "口播（嫌弃口臭",
+                                                   "吐气难闻展示"
+                                               ],
+                             "notes":  "包装镜头用于承接购买价值，不要在痛点爆发处打断节奏。"
+                         },
+                         {
+                             "intent":  "family_users",
+                             "priority":  68,
+                             "phase_hint":  "bundle_and_family",
+                             "trigger_keywords":  [
+                                                      "全家",
+                                                      "家人",
+                                                      "老人",
+                                                      "小孩",
+                                                      "爸妈",
+                                                      "孩子",
+                                                      "一家人",
+                                                      "不同需求",
+                                                      "新手"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "买回去全家人都能用",
+                                                                   "不同使用需求"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "人物使用+展示产品",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "人物➕调节档位",
+                                                           "weight":  0.88
+                                                       },
+                                                       {
+                                                           "folder":  "平头尖头一起展示",
+                                                           "weight":  0.8
+                                                       },
+                                                       {
+                                                           "folder":  "人物➕一整套",
+                                                           "weight":  0.76
+                                                       },
+                                                       {
+                                                           "folder":  "软硬物真人展示",
+                                                           "weight":  0.58
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "口播",
+                                                      "一整套展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "超声波粉笔效果",
+                                                   "工厂镜头"
+                                               ],
+                             "notes":  "全家/不同需求要给人或可调节功能，不要只给单个特效镜头。"
+                         },
+                         {
+                             "intent":  "portable_scene",
+                             "priority":  64,
+                             "phase_hint":  "bundle_and_family",
+                             "trigger_keywords":  [
+                                                      "随身",
+                                                      "出门",
+                                                      "包里",
+                                                      "宿舍",
+                                                      "办公室",
+                                                      "旅行",
+                                                      "方便",
+                                                      "小巧",
+                                                      "不占地方",
+                                                      "像笔一样",
+                                                      "握起来",
+                                                      "顺手",
+                                                      "不笨重",
+                                                      "机身小",
+                                                      "小小的",
+                                                      "拿着方便"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "人物使用+展示产品",
+                                                           "weight":  0.9
+                                                       },
+                                                       {
+                                                           "folder":  "单独清牙器动态展示",
+                                                           "weight":  0.86
+                                                       },
+                                                       {
+                                                           "folder":  "单独电动洁牙器展示",
+                                                           "weight":  0.82
+                                                       },
+                                                       {
+                                                           "folder":  "一盒子一产品动态展示",
+                                                           "weight":  0.68
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "人物+单独产品展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "工厂镜头",
+                                                   "防水洁牙器"
+                                               ],
+                             "notes":  "参考片会用手持、包内、居家镜头表现便携。"
+                         },
+                         {
+                             "intent":  "trust_factory",
+                             "priority":  60,
+                             "phase_hint":  "proof_and_function",
+                             "trigger_keywords":  [
+                                                      "工厂",
+                                                      "源头",
+                                                      "品质",
+                                                      "质检",
+                                                      "实力",
+                                                      "生产",
+                                                      "品牌"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "工厂镜头",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "单独电动洁牙器展示",
+                                                           "weight":  0.58
+                                                       },
+                                                       {
+                                                           "folder":  "人物+单独产品展示",
+                                                           "weight":  0.52
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "开箱展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "剧情版嘴巴难闻",
+                                                   "普通牙刷使用"
+                                               ],
+                             "notes":  "工厂镜头是信任补充，参考片里出现频率低，不要抢主线。"
+                         },
+                         {
+                             "intent":  "live_room_price",
+                             "priority":  96,
+                             "phase_hint":  "price_cta",
+                             "trigger_keywords":  [
+                                                      "直播间",
+                                                      "福利",
+                                                      "69",
+                                                      "价格",
+                                                      "入手",
+                                                      "拍",
+                                                      "到手",
+                                                      "现在",
+                                                      "专属",
+                                                      "赶紧",
+                                                      "69元",
+                                                      "69块",
+                                                      "才69",
+                                                      "包邮到手",
+                                                      "带走一套",
+                                                      "拍一套",
+                                                      "拍下",
+                                                      "大促",
+                                                      "专属福利",
+                                                      "限时福利"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "直播间入手才69",
+                                                                   "69到手一整套",
+                                                                   "现在扬子直播间专属福利"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "进直播间",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "直播间展示产品",
+                                                           "weight":  0.94
+                                                       },
+                                                       {
+                                                           "folder":  "一整套展示",
+                                                           "weight":  0.86
+                                                       },
+                                                       {
+                                                           "folder":  "人物➕一整套",
+                                                           "weight":  0.82
+                                                       },
+                                                       {
+                                                           "folder":  "人物+1产品1包装盒展示",
+                                                           "weight":  0.74
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "开箱展示",
+                                                      "一盒子一产品动态展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "普通牙刷使用",
+                                                   "剧情版嘴巴难闻",
+                                                   "工厂镜头"
+                                               ],
+                             "notes":  "价格台词只放尾段。参考片常用大号69贴纸、套装同框和直播间入手字幕。"
+                         },
+                         {
+                             "intent":  "final_product_anchor",
+                             "priority":  72,
+                             "phase_hint":  "price_cta",
+                             "trigger_keywords":  [
+                                                      "最后",
+                                                      "总之",
+                                                      "闭眼入",
+                                                      "别错过",
+                                                      "赶紧",
+                                                      "安排",
+                                                      "下单"
+                                                  ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "直播间展示产品",
+                                                           "weight":  1.0
+                                                       },
+                                                       {
+                                                           "folder":  "人物+1产品1包装盒展示",
+                                                           "weight":  0.9
+                                                       },
+                                                       {
+                                                           "folder":  "一整套展示",
+                                                           "weight":  0.88
+                                                       },
+                                                       {
+                                                           "folder":  "一盒子一产品动态展示",
+                                                           "weight":  0.78
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "人物➕一整套"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "普通牙刷使用",
+                                                   "超声波粉笔效果"
+                                               ],
+                             "notes":  "结尾必须回到产品和套装，不要停在单个痛点或抽象特效上。"
+                         },
+                         {
+                             "intent":  "gum_protection_sensing",
+                             "priority":  85,
+                             "phase_hint":  "proof_and_function",
+                             "trigger_keywords":  [
+                                                      "牙龈",
+                                                      "护龈",
+                                                      "自动降震",
+                                                      "降震",
+                                                      "感应缓冲",
+                                                      "软硬识别",
+                                                      "智能软硬识别",
+                                                      "敏感",
+                                                      "刺激",
+                                                      "不伤牙龈",
+                                                      "碰到牙龈",
+                                                      "软硬物"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "碰到牙龈位置会自动降震",
+                                                                   "具有感应缓冲设计",
+                                                                   "新手用起来也能轻松上手",
+                                                                   "智能软硬识别"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "软硬物真人展示",
+                                                           "weight":  1
+                                                       },
+                                                       {
+                                                           "folder":  "软物展示",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "硬物展示",
+                                                           "weight":  0.9
+                                                       },
+                                                       {
+                                                           "folder":  "人物使用+展示产品",
+                                                           "weight":  0.82
+                                                       },
+                                                       {
+                                                           "folder":  "人物➕调节档位",
+                                                           "weight":  0.74
+                                                       },
+                                                       {
+                                                           "folder":  "调节挡位展示",
+                                                           "weight":  0.68
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "电动洁牙器使用",
+                                                      "人物使用刮牙",
+                                                      "人物使用+吐水+展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "超声波粉笔效果",
+                                                   "工厂镜头",
+                                                   "直播间展示产品",
+                                                   "单独包装盒静态展示"
+                                               ],
+                             "notes":  "参考片反复把“碰到牙龈自动降震/感应缓冲/软硬识别”做成功能证明。优先给软硬物测试、真人上嘴或手持调节镜头，不要只给包装或抽象特效。"
+                         },
+                         {
+                             "intent":  "grip_lightweight",
+                             "priority":  66,
+                             "phase_hint":  "bundle_and_family",
+                             "trigger_keywords":  [
+                                                      "像笔一样",
+                                                      "握起来",
+                                                      "顺手",
+                                                      "不笨重",
+                                                      "机身小",
+                                                      "小小的",
+                                                      "小巧",
+                                                      "轻巧",
+                                                      "拿着",
+                                                      "手持",
+                                                      "不占地方",
+                                                      "方便携带",
+                                                      "随手一拿"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "机身握起来像笔一样",
+                                                                   "最大的感觉不是多夸张，而是顺手",
+                                                                   "不笨重"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "单独清牙器动态展示",
+                                                           "weight":  1
+                                                       },
+                                                       {
+                                                           "folder":  "单独电动洁牙器展示",
+                                                           "weight":  0.92
+                                                       },
+                                                       {
+                                                           "folder":  "人物+单独产品展示",
+                                                           "weight":  0.9
+                                                       },
+                                                       {
+                                                           "folder":  "人物使用+展示产品",
+                                                           "weight":  0.84
+                                                       },
+                                                       {
+                                                           "folder":  "一盒子一产品动态展示",
+                                                           "weight":  0.66
+                                                       },
+                                                       {
+                                                           "folder":  "产品展示",
+                                                           "weight":  0.58
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "人物使用刮牙",
+                                                      "口播"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "工厂镜头",
+                                                   "超声波粉笔效果",
+                                                   "剧情版嘴巴难闻"
+                                               ],
+                             "notes":  "轻巧/握持/像笔一样这类台词要给手持产品、机身比例或真人拿用镜头，不能只给水花、粉笔等功能证明。"
+                         },
+                         {
+                             "intent":  "promo_price_hook",
+                             "priority":  93,
+                             "phase_hint":  "hook_old_new_or_problem",
+                             "trigger_keywords":  [
+                                                      "平时不搞活动",
+                                                      "大促",
+                                                      "这次活动",
+                                                      "这次福利",
+                                                      "才69",
+                                                      "69元",
+                                                      "69块",
+                                                      "包邮到手",
+                                                      "到手一整套",
+                                                      "带走一套",
+                                                      "拍一套",
+                                                      "拍下",
+                                                      "限时",
+                                                      "今天安排"
+                                                  ],
+                             "example_lines_from_references":  [
+                                                                   "这次大促到手才69块钱一整套",
+                                                                   "现在直播间69元到手一整套",
+                                                                   "69到手一整套"
+                                                               ],
+                             "preferred_folders":  [
+                                                       {
+                                                           "folder":  "直播间展示产品",
+                                                           "weight":  1
+                                                       },
+                                                       {
+                                                           "folder":  "一整套展示",
+                                                           "weight":  0.94
+                                                       },
+                                                       {
+                                                           "folder":  "人物➕一整套",
+                                                           "weight":  0.88
+                                                       },
+                                                       {
+                                                           "folder":  "人物+1产品1包装盒展示",
+                                                           "weight":  0.82
+                                                       },
+                                                       {
+                                                           "folder":  "进直播间",
+                                                           "weight":  0.78
+                                                       },
+                                                       {
+                                                           "folder":  "开箱展示",
+                                                           "weight":  0.68
+                                                       }
+                                                   ],
+                             "fallback_folders":  [
+                                                      "单独电动洁牙器展示",
+                                                      "人物+单独产品展示"
+                                                  ],
+                             "avoid_folders":  [
+                                                   "普通牙刷使用",
+                                                   "剧情版嘴巴难闻",
+                                                   "工厂镜头",
+                                                   "超声波粉笔效果"
+                                               ],
+                             "notes":  "参考片允许用价格/福利做前8秒钩子，但后1-2句必须回到产品、功能或套装价值；否则仍按价格过早惩罚。"
+                         }
+                     ],
+    "fallback_logic":  {
+                           "when_no_strong_keyword":  [
+                                                          {
+                                                              "condition":  "line_position \u003c 0.25",
+                                                              "intent":  "product_anchor"
+                                                          },
+                                                          {
+                                                              "condition":  "0.25 \u003c= line_position \u003c 0.70",
+                                                              "intent":  "real_person_use"
+                                                          },
+                                                          {
+                                                              "condition":  "line_position \u003e= 0.70",
+                                                              "intent":  "accessory_bundle"
+                                                          }
+                                                      ],
+                           "when_multiple_intents":  [
+                                                         "痛点词优先于产品泛词",
+                                                         "价格词优先于套装词，但只能在尾段生效",
+                                                         "功能词优先于真人使用泛词",
+                                                         "同一句同时有功能和痛点时，先给痛点画面，再在下一句或同句后半段给功能证明"
+                                                     ],
+                           "folder_diversity":  [
+                                                    "同一 intent 连续出现时，在 preferred_folders 内轮换",
+                                                    "连续两句真人使用后插入一个产品或功能特写",
+                                                    "连续两句特效证明后插入真人使用或产品锚点",
+                                                    "同一个素材文件最多在同条片中使用一次，除非是产品锚点兜底"
+                                                ]
+                       },
+    "reference_learning":  {
+                               "source_dir":  "D:\\AI_Video_Auto_Editor\\reference_videos",
+                               "video_count":  31,
+                               "learned_at":  "2026-06-30",
+                               "manifest":  "D:\\AI_Video_Auto_Editor\\work\\reference_video_manifest.json",
+                               "montage_overview":  "D:\\AI_Video_Auto_Editor\\work\\reference_learning\\montage_overview.jpg",
+                               "observed_patterns":  [
+                                                         "真人口播和手持产品贯穿全片，抽象台词优先用真人使用或产品锚点兜底。",
+                                                         "功能证明中高频出现水花、气泡、牙模、清洁头安装、探照灯/小镜子、五档调节。",
+                                                         "新增护龈/软硬识别/自动降震表达，适合路由到软硬物测试、真人上嘴或调节挡位画面。",
+                                                         "轻巧握持表达高频出现，像笔一样、顺手、不笨重应匹配手持产品或机身动态展示。",
+                                                         "部分参考片允许价格福利作为前置钩子，但必须很快回到产品价值或功能证明。",
+                                                         "尾段普遍回到一整套、包装、直播间、69元福利和产品同框。"
+                                                     ]
+                           }
+}

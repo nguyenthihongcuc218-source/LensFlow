@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+requests
+pydantic
+python-multipart
+edge-tts
+
+# 本地 ASR（成片转写台词）——FunASR SenseVoice，中文最强、轻量（需 torch+modelscope）
+# 不装则在「模型接口 → 语音识别」改用 openai 云端引擎
+funasr
+
+# 本地 Whisper ASR（推荐，质量最好，原生带 segment 级完整时间戳）
+# faster-whisper 基于 CTranslate2，比原版 whisper 快 4 倍，CPU 也能跑
+faster-whisper

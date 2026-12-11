@@ -1,0 +1,42 @@
+{
+  "material_root": "",
+  "scan": "auto",
+  "variants_per_script": 1,
+  "duration_seconds": 40,
+  "structure_template": "带货种草",
+  "platform": "抖音",
+  "use_model": true,
+  "preflight": "review",
+  "min_match_ratio": 0.8,
+  "bgm_root": "",
+  "render": true,
+  "srt": true,
+  "output_dir": "",
+  "output_prefix": "成片",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "audio_settings": {
+    "voice_enabled": true,
+    "voice_name": "普通话女声",
+    "voice_volume": 90,
+    "voice_speed": 100,
+    "source_volume": 0,
+    "music_volume": 20
+  },
+  "subtitle_settings": {
+    "enabled": true,
+    "font": "微软雅黑",
+    "position": "底部居中",
+    "size": 58,
+    "color": "#ffffff",
+    "outline_color": "#000000",
+    "outline_width": 5
+  },
+  "max_retries": 2,
+  "watch": {
+    "enabled": false,
+    "inbox": "",
+    "interval": 10
+  }
+}
